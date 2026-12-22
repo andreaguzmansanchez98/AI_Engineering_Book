@@ -259,3 +259,5 @@ footer { padding-bottom: 8rem; text-align: center; }
   .enlaces { flex-wrap: nowrap; justify-content: flex-start; width: 100%; overflow-x: auto; }
   .enlaces a { flex: none; }
 }
+
+.frase { font-size: 1.5rem; font-weight: bold; text-align: center; }

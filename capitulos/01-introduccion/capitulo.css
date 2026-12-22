@@ -1,4 +1,3 @@
-.frase { font-size: 1.5rem; font-weight: bold; text-align: center; }
 /* Burbujas */
 .burbujas { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 1rem; }
 .burbujas button {

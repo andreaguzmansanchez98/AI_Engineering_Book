@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Por dentro de un supermodelo · Capítulo 2</title>
+  <link rel="stylesheet" href="../../comun/base.css">
+  <link rel="stylesheet" href="capitulo.css">
+</head>
+<body>
+  <nav>
+    <div class="enlaces">
+      <a class="casa" href="../../index.html">🏠 Capítulos</a>
+      <a href="#comida">📚 Comida</a>
+      <a href="#linterna">🔦 Linterna</a>
+      <a href="#tamano">📏 Tamaño</a>
+      <a href="#entrenador">🎓 Modales</a>
+      <a href="#dado">🌡️ Suerte</a>
+      <a href="#detective">🕵️ Inventos</a>
+      <a href="#quiz">🏆 Reto</a>
+    </div>
+    <button id="idioma" type="button">🌎 English</button>
+    <div class="marcador" aria-live="polite">⭐ <span id="estrellas">0</span> / <span id="total">7</span></div>
+    <div class="barra"><div id="progreso"></div></div>
+  </nav>
+
+  <header>
+    <div id="libro" class="libro">
+      <div class="hoja-fija pagina">
+        <span class="dibujo">🎉</span>
+        <h3>¡Fin del cuento!</h3>
+        <p>Ahora te toca jugar.</p>
+        <a href="#comida">¡A jugar! 🚀</a>
+      </div>
+
+      <div class="hoja">
+        <div class="pagina frente">
+          <img class="portada" src="../../img/portada.jpg" width="600" height="787" alt="Portada del libro AI Engineering, de Chip Huyen">
+        </div>
+        <div class="pagina reverso">
+          <span class="dibujo">🤖</span>
+          <h3>¿Qué hay dentro?</h3>
+          <p>Un supermodelo no es magia. ¡Vamos a mirar por dentro!</p>
+          <small>1</small>
+        </div>
+      </div>
+
+      <div class="hoja">
+        <div class="pagina frente">
+          <span class="dibujo">📚</span>
+          <h3>Su comida</h3>
+          <p>Aprende de montones de textos. Lo que no lee, no lo aprende bien.</p>
+          <small>2</small>
+        </div>
+        <div class="pagina reverso">
+          <span class="dibujo">🔦</span>
+          <h3>Prestar atención</h3>
+          <p>El <b>transformer</b> mira con más cuidado las palabras importantes.</p>
+          <small>3</small>
+        </div>
+      </div>
+
+      <div class="hoja">
+        <div class="pagina frente">
+          <span class="dibujo">📏</span>
+          <h3>Muy, muy grande</h3>
+          <p>Tiene miles de millones de botoncitos llamados <b>parámetros</b>.</p>
+          <small>4</small>
+        </div>
+        <div class="pagina reverso">
+          <span class="dibujo">🎓</span>
+          <h3>Buenos modales</h3>
+          <p>Después, personas le enseñan a responder de forma útil y amable.</p>
+          <small>5</small>
+        </div>
+      </div>
+
+      <div class="hoja">
+        <div class="pagina frente">
+          <span class="dibujo">🎲</span>
+          <h3>Un poco de suerte</h3>
+          <p>Elige cada palabra según su <b>probabilidad</b>. Por eso puede cambiar de respuesta.</p>
+          <small>6</small>
+        </div>
+        <div class="pagina reverso">
+          <span class="dibujo">🕵️</span>
+          <h3>¡Ojo!</h3>
+          <p>A veces inventa cosas. Se llama <b>alucinación</b>.</p>
+          <small>7</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="controles">
+      <button id="atras">◀</button>
+      <span id="pagina-actual" aria-live="polite"></span>
+      <button id="adelante">📖 Abrir</button>
+    </div>
+    <p class="etiqueta">Capítulo 2 del libro <em>AI Engineering</em>, de Chip Huyen, explicado para exploradores</p>
+    <h1>Por dentro de un <span>supermodelo</span></h1>
+    <a class="grande" href="#comida">¡Empezar! 🚀</a>
+  </header>
+
+  <div class="buho">
+    <div id="globo" class="globo" aria-live="polite"></div>
+    <button id="lulo">🦉</button>
+  </div>
+
+  <main>
+    <section id="comida" class="isla rosa">
+      <h2>📚 Parada 1: ¿Qué come un modelo?</h2>
+      <p>Un modelo aprende de sus <strong>datos de entrenamiento</strong>. Elige qué libros le das al robot y luego hazle preguntas.</p>
+      <div id="libros" class="botones"></div>
+      <button id="preguntar">❓ Preguntar al robot</button>
+      <ul id="charla" class="charla" aria-live="polite"></ul>
+      <p class="nota">Ojo: una IA de verdad, en vez de decir «no sé», a veces se inventa la respuesta.</p>
+    </section>
+
+    <section id="linterna" class="isla azul">
+      <h2>🔦 Parada 2: La linterna de la atención</h2>
+      <p>Para entender una frase, el modelo alumbra las palabras más importantes. A esto se le llama <strong>atención</strong>. ¡Toca la palabra correcta!</p>
+      <p id="pregunta-luz" class="mensaje"></p>
+      <div id="palabras-luz" class="botones oracion"></div>
+      <p id="respuesta-luz" class="mensaje" aria-live="polite"></p>
+    </section>
+
+    <section id="tamano" class="isla amarilla">
+      <h2>📏 Parada 3: ¿Cuánto de grande?</h2>
+      <p>Hay tres números para medir un modelo. <strong>Toca las tres cartas.</strong></p>
+      <div class="cartas">
+        <button class="carta" aria-pressed="false">
+          <span class="cara">🎛️<b>Parámetros</b></span>
+          <span class="dorso">Botoncitos que se ajustan al aprender. Dicen cuánto puede aprender.</span>
+        </button>
+        <button class="carta" aria-pressed="false">
+          <span class="cara">🧩<b>Tokens leídos</b></span>
+          <span class="dorso">Cuántas piezas de texto estudió. ¡Pueden ser billones!</span>
+        </button>
+        <button class="carta" aria-pressed="false">
+          <span class="cara">⚡<b>FLOPs</b></span>
+          <span class="dorso">Cuántas cuentas hizo la computadora para entrenarlo. Cuestan dinero y electricidad.</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="entrenador" class="isla verde">
+      <h2>🎓 Parada 4: Tú eres el entrenador</h2>
+      <p>Después de leer mucho, el modelo aprende <strong>modales</strong>: personas comparan respuestas y eligen la mejor. ¡Te toca!</p>
+      <p id="pregunta-modales" class="frase"></p>
+      <div id="opciones-modales" class="opciones"></div>
+      <p id="respuesta-modales" class="mensaje" aria-live="polite"></p>
+    </section>
+
+    <section id="dado" class="isla naranja">
+      <h2>🌡️ Parada 5: El termómetro de las palabras</h2>
+      <p>La <strong>temperatura</strong> cambia las sorpresas. Fría: casi siempre lo más común. Caliente: ¡más variado! Prueba muy fría y muy caliente.</p>
+      <p id="color" class="frase" aria-live="polite"></p>
+      <label for="temperatura">Temperatura: <strong id="grados"></strong></label>
+      <input id="temperatura" type="range" min="0.2" max="2" step="0.1" value="1">
+      <div id="barras"></div>
+      <button id="lanzar">🎲 Elegir palabra</button>
+    </section>
+
+    <section id="detective" class="isla morada">
+      <h2>🕵️ Parada 6: ¿Verdad o invento?</h2>
+      <p>Una IA puede decir cosas falsas muy segura de sí misma. ¡Sé detective!</p>
+      <p id="afirmacion" class="frase"></p>
+      <div id="opciones-detective" class="botones centradas"></div>
+      <p id="respuesta-detective" class="mensaje" aria-live="polite"></p>
+    </section>
+
+    <section id="quiz" class="isla rosa">
+      <h2>🏆 Gran reto final</h2>
+      <div id="preguntas"></div>
+      <p id="puntuacion" class="mensaje" aria-live="polite"></p>
+      <button id="reiniciar">🔁 Jugar otra vez</button>
+    </section>
+
+    <p class="centrado"><a id="siguiente" class="grande" href="#" hidden></a></p>
+  </main>
+
+  <footer>Apuntes para jugar, basados en el capítulo 2 de <em>AI Engineering</em> (Chip Huyen).</footer>
+
+  <script src="../../comun/capitulos.js"></script>
+  <script src="../../comun/base.js"></script>
+  <script src="capitulo.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+.botones button.elegido { background: #35c977; box-shadow: 0 5px 0 #239a58; }
+.charla { padding: 0; list-style: none; }
+.charla li { margin: .4rem 0; padding: .5rem 1rem; border-radius: 16px; background: #fff0f6; }
+
+.oracion { justify-content: center; }
+.oracion button { background: #e3f4ff; color: var(--texto); box-shadow: 0 4px 0 #a9d8f7; }
+.oracion button.alumbrada { background: #ffe14d; box-shadow: 0 0 24px 8px #ffe14d; }
+
+input[type="range"] { width: 100%; accent-color: #ff8a3d; height: 2rem; }
+.fila { display: grid; grid-template-columns: minmax(90px, 30%) 1fr 3.5rem; gap: .6rem; align-items: center; margin: .3rem 0; font-size: .95rem; }
+.fila i { display: block; height: 14px; border-radius: 99px; background: linear-gradient(90deg, #ffd23f, #ff8a3d); transition: width .4s; }
+.centradas { justify-content: center; }

@@ -4,7 +4,7 @@ const CAPITULOS = [
   { id: "01", carpeta: "01-introduccion", icono: "🚀", listo: true, estrellas: 7,
     es: "La aventura empieza", en: "The adventure begins",
     libro: "Introduction to Building AI Applications with Foundation Models" },
-  { id: "02", carpeta: "02-modelos", icono: "🧠", listo: false, estrellas: 0,
+  { id: "02", carpeta: "02-modelos", icono: "🧠", listo: true, estrellas: 7,
     es: "Por dentro de un supermodelo", en: "Inside a super model",
     libro: "Understanding Foundation Models" },
   { id: "03", carpeta: "03-evaluacion", icono: "🔍", listo: false, estrellas: 0,
