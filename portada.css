@@ -1,0 +1,34 @@
+header .portada { width: min(200px, 55%); }
+
+.mapa {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2rem;
+  padding: 0;
+  list-style: none;
+}
+.mapa li { display: grid; }
+
+.parada {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .3rem;
+  padding: 1.2rem 1rem;
+  border: 5px solid var(--morado);
+  border-radius: 28px;
+  background: #fff;
+  color: var(--texto);
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 10px 0 rgba(43, 35, 80, .12);
+  transition: transform .2s;
+}
+a.parada:hover { transform: translateY(-6px) rotate(-1deg); }
+.parada .icono { font-size: 3rem; line-height: 1.2; }
+.parada strong { font-size: 1.15rem; line-height: 1.3; }
+.parada em { font-size: .8rem; line-height: 1.3; opacity: .7; }
+.parada .estado { margin-top: auto; padding: .1rem .8rem; border-radius: 99px; background: #ffe58a; font-weight: bold; }
+.parada.cerrada { border-color: #b9b5cc; background: #eeecf5; }
+.parada.cerrada .icono { filter: grayscale(1); opacity: .6; }
+.parada.cerrada .estado { background: #dcd9e8; }

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¡Aventura en el mundo de la IA! · Capítulo 1</title>
+  <link rel="stylesheet" href="../../comun/base.css">
+  <link rel="stylesheet" href="capitulo.css">
+</head>
+<body>
+  <nav>
+    <div class="enlaces">
+      <a class="casa" href="../../index.html">🏠 Capítulos</a>
+      <a href="#palabras">🧩 Piezas</a>
+      <a href="#adivina">🔮 Adivina</a>
+      <a href="#superpoderes">🦸 Poderes</a>
+      <a href="#usos">🎨 Ayudas</a>
+      <a href="#plan">🗺️ Plan</a>
+      <a href="#torre">🏰 Torre</a>
+      <a href="#quiz">🏆 Reto</a>
+    </div>
+    <button id="idioma" type="button">🌎 English</button>
+    <div class="marcador" aria-live="polite">⭐ <span id="estrellas">0</span> / <span id="total">7</span></div>
+    <div class="barra"><div id="progreso"></div></div>
+  </nav>
+
+  <header>
+    <div id="libro" class="libro">
+      <div class="hoja-fija pagina">
+        <span class="dibujo">🎉</span>
+        <h3>¡Fin del cuento!</h3>
+        <p>Ahora te toca jugar.</p>
+        <a href="#palabras">¡A jugar! 🚀</a>
+      </div>
+
+      <div class="hoja">
+        <div class="pagina frente">
+          <img class="portada" src="../../img/portada.jpg" width="600" height="787" alt="Portada del libro AI Engineering, de Chip Huyen. Tócala para abrir el libro">
+        </div>
+        <div class="pagina reverso">
+          <span class="dibujo">🤖</span>
+          <h3>Había una vez…</h3>
+          <p>…unas computadoras que aprendieron a escribir, dibujar y conversar.</p>
+          <small>1</small>
+        </div>
+      </div>
+
+      <div class="hoja">
+        <div class="pagina frente">
+          <span class="dibujo">🧩</span>
+          <h3>Piezas de palabras</h3>
+          <p>La IA corta los textos en pedacitos llamados <b>tokens</b>.</p>
+          <small>2</small>
+        </div>
+        <div class="pagina reverso">
+          <span class="dibujo">🔮</span>
+          <h3>A adivinar</h3>
+          <p>Un <b>modelo de lenguaje</b> adivina qué viene después.</p>
+          <small>3</small>
+        </div>
+      </div>
+
+      <div class="hoja">
+        <div class="pagina frente">
+          <span class="dibujo">📚</span>
+          <h3>Aprender leyendo</h3>
+          <p>El propio texto le enseña la respuesta. ¡Así lee muchísimo!</p>
+          <small>4</small>
+        </div>
+        <div class="pagina reverso">
+          <span class="dibujo">🦸</span>
+          <h3>Supermodelos</h3>
+          <p>Los <b>foundation models</b> saben hacer muchas tareas.</p>
+          <small>5</small>
+        </div>
+      </div>
+
+      <div class="hoja">
+        <div class="pagina frente">
+          <span class="dibujo">🛠️</span>
+          <h3>Ingeniería de IA</h3>
+          <p>Es construir cosas útiles usando esos modelos ya entrenados.</p>
+          <small>6</small>
+        </div>
+        <div class="pagina reverso">
+          <span class="dibujo">🤔</span>
+          <h3>Piensa antes</h3>
+          <p>¿A quién ayudará? ¿Cómo sabrás si funciona bien?</p>
+          <small>7</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="controles">
+      <button id="atras" aria-label="Página anterior">◀</button>
+      <span id="pagina-actual" aria-live="polite"></span>
+      <button id="adelante">📖 Abrir</button>
+    </div>
+    <p class="etiqueta">Capítulo 1 del libro <em>AI Engineering</em>, de Chip Huyen, explicado para exploradores</p>
+    <h1>¡Aventura en el mundo de la <span>Inteligencia Artificial</span>!</h1>
+    <a class="grande" href="#palabras">¡Empezar! 🚀</a>
+  </header>
+
+  <div class="buho">
+    <div id="globo" class="globo" aria-live="polite">¡Hola! Soy Lulo. Juega en cada parada y junta estrellas ⭐</div>
+    <button id="lulo" aria-label="Pedir un dato curioso a Lulo">🦉</button>
+  </div>
+
+  <main>
+    <section id="palabras" class="isla rosa">
+      <h2>🧩 Parada 1: Las piezas de las palabras</h2>
+      <p>La IA no lee como tú. Corta las frases en pedacitos llamados <strong>tokens</strong>, como piezas de un rompecabezas.</p>
+      <label for="texto">Escribe algo y mira cómo se rompe en piezas:</label>
+      <input id="texto" type="text" value="I love pizza!" maxlength="80">
+      <button id="cortar">✂️ ¡Cortar!</button>
+      <div id="tokens" class="fichas" aria-live="polite"></div>
+      <p class="nota">Este cortador es una versión de juguete: las IA de verdad cortan de forma un poco distinta.</p>
+    </section>
+
+    <section id="adivina" class="isla azul">
+      <h2>🔮 Parada 2: La máquina de adivinar</h2>
+      <p>Un <strong>modelo de lenguaje</strong> adivina qué palabra viene después. ¿Puedes hacerlo tú?</p>
+      <p class="frase" id="frase"></p>
+      <div id="opciones-adivina" class="botones"></div>
+      <p id="respuesta-adivina" class="mensaje" aria-live="polite"></p>
+
+      <h3>¿Cómo aprende? ¡Leyendo mucho! 📚</h3>
+      <p>La IA tapa la siguiente palabra, intenta adivinarla y luego mira si acertó. Así, el propio texto le enseña. Se llama <strong>autosupervisión</strong>.</p>
+      <div id="tren" class="fichas" aria-live="polite"></div>
+      <button id="paso">🚂 Añadir un vagón</button>
+    </section>
+
+    <section id="superpoderes" class="isla amarilla">
+      <h2>🦸 Parada 3: Los supermodelos</h2>
+      <p>Cuando un modelo es muy grande y aprende a hacer muchas cosas, se llama <strong>foundation model</strong> (modelo base). Algunos entienden texto <em>e</em> imágenes.</p>
+      <p><strong>Toca las tres cartas</strong> para descubrir cómo enseñarles trucos:</p>
+      <div class="cartas" id="cartas">
+        <button class="carta" aria-pressed="false">
+          <span class="cara">📝<b>Prompt engineering</b></span>
+          <span class="dorso">Le das instrucciones claras y ejemplos. ¡Como explicar las reglas de un juego!</span>
+        </button>
+        <button class="carta" aria-pressed="false">
+          <span class="cara">🎒<b>RAG</b></span>
+          <span class="dorso">Le dejas consultar información guardada. ¡Como un examen con libro abierto!</span>
+        </button>
+        <button class="carta" aria-pressed="false">
+          <span class="cara">🏋️<b>Finetuning</b></span>
+          <span class="dorso">Lo entrenas más con ejemplos nuevos. ¡Cambia por dentro!</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="usos" class="isla verde">
+      <h2>🎨 Parada 4: ¿En qué puede ayudar la IA?</h2>
+      <p>Descubre las <strong>8 ayudas</strong>. ¡Tócalas todas!</p>
+      <div id="botones-usos" class="burbujas"></div>
+      <p id="detalle-uso" class="mensaje" aria-live="polite">👆 Toca una burbuja</p>
+    </section>
+
+    <section id="plan" class="isla naranja">
+      <h2>🗺️ Parada 5: Antes de construir, ¡piensa!</h2>
+      <p>Hacer una prueba divertida es fácil. Hacer algo que funcione muy bien cuesta mucho más. Marca tu mochila de explorador:</p>
+      <div id="mochila" class="mochila">
+        <label><input type="checkbox"> <span>¿Para qué quiero hacerlo? 🤔</span></label>
+        <label><input type="checkbox"> <span>¿Qué hará la IA y qué harán las personas? 🤝</span></label>
+        <label><input type="checkbox"> <span>¿Qué lo hace especial? ✨</span></label>
+        <label><input type="checkbox"> <span>¿Cómo sabré si funciona bien? 📏</span></label>
+        <label><input type="checkbox"> <span>¿Quién lo cuidará cuando cambien las cosas? 🔧</span></label>
+      </div>
+    </section>
+
+    <section id="torre" class="isla morada">
+      <h2>🏰 Parada 6: Construye la torre de la IA</h2>
+      <p>Las torres se construyen de abajo hacia arriba. Toca los bloques en orden: primero lo que <strong>sostiene todo</strong>.</p>
+      <div id="torre-construida" class="torre" aria-live="polite"></div>
+      <div id="bloques" class="botones"></div>
+      <p id="pista" class="mensaje" aria-live="polite"></p>
+    </section>
+
+    <section id="quiz" class="isla rosa">
+      <h2>🏆 Gran reto final</h2>
+      <div id="preguntas"></div>
+      <p id="puntuacion" class="mensaje" aria-live="polite"></p>
+      <button id="reiniciar">🔁 Jugar otra vez</button>
+    </section>
+    <p class="centrado"><a id="siguiente" class="grande" href="#" hidden></a></p>
+  </main>
+
+  <footer>Apuntes para jugar, basados en el capítulo 1 de <em>AI Engineering</em> (Chip Huyen).</footer>
+
+  <script src="../../comun/capitulos.js"></script>
+  <script src="../../comun/base.js"></script>
+  <script src="capitulo.js"></script>
+</body>
+</html>
